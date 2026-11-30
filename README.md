@@ -12,7 +12,8 @@ A polished, pastel, mobile-first Next.js website for a parent-managed baby influ
   - `carousel-navigator` for testimonials carousel navigation
   - `floating-input` for contact form inputs
 - Motion-based reveals, count-up stats, hover tilt, marquee, and timeline
-- Real editorial photography rendered through `next/image`
+- Real editorial photography rendered through `next/image`, compressed at source and delivered as AVIF or WebP
+- Security response headers, origin checks, payload limits, and bounded rate limiting on the contact API
 - `prefers-reduced-motion` support throughout
 - React Hook Form and Zod contact form with honeypot and basic rate limiting
 - Resend email delivery through `/api/contact`
@@ -91,10 +92,14 @@ This recreates `public/media-kit.pdf` with the current site name. Replace it wit
 
 - Client validation: React Hook Form and Zod (`src/lib/contact.ts`)
 - Server validation: the same Zod schema in `src/app/api/contact/route.ts`
-- Honeypot: hidden `companyWebsite` field, silently accepted for bots
-- Rate limit: 5 requests per 10 minutes per IP, held in memory
+- Input rules: choice fields must match the configured options, and line breaks are rejected in single-line fields
+- Honeypot: hidden `companyWebsite` field returns success for bots so they stop retrying
+- Origin check: browser requests must come from the site's own host
+- Content type: only JSON requests are accepted
+- Payload limit: request bodies over 16 KB are rejected before parsing
+- Rate limit: 5 requests per 10 minutes per real IP, with `Retry-After` on 429 responses
 
-The in-memory rate limit is intentionally lightweight. On serverless platforms each instance has its own counter, so for stronger protection add Upstash Redis or Vercel WAF rate limiting.
+The rate limit store is bounded and cleans expired entries so it cannot grow forever. It is still in memory, so each serverless instance has its own counter. For stronger protection add Upstash Redis or Vercel WAF rate limiting.
 
 ## Deploy to Vercel
 
@@ -132,6 +137,12 @@ To finish verify ownership:
 5. In Search Console, submit `https://tiny-mujtaba.vercel.app/sitemap.xml` and request indexing for the homepage, media kit, collaborations, FAQ, and favorites.
 
 Structured data can be checked with Google's Rich Results Test. FAQ and HowTo rich results are not guaranteed, but the markup still helps machines understand the site. Keep all FAQ answers visible on the page, and keep prices, stats, and brand names truthful before promotion.
+
+## Security headers
+
+`next.config.ts` sets a content security policy plus `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and `Cross-Origin-Opener-Policy`. Vercel adds HSTS. The `X-Powered-By` header is disabled.
+
+If you add third-party scripts, fonts, analytics, or image hosts, update the content security policy in `next.config.ts` at the same time.
 
 ## Commands
 
