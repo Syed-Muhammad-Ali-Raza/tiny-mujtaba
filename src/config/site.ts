@@ -91,7 +91,7 @@ export const site = {
   handle: "@tiny.mujtaba",
   instagramUrl: "https://www.instagram.com/tiny.mujtaba/",
   businessEmail: "hello@tinymujtaba.example",
-  siteUrl: "https://tinymujtaba.example",
+  siteUrl: "https://tiny-mujtaba.vercel.app",
   tagline: "Tiny milestones, big smiles, and playful brand stories made with love.",
   description:
     "A cheerful baby lifestyle account where brands discover wholesome content, happy families, and meaningful collaborations.",
