@@ -1,23 +1,36 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContactForm, ContactSidebar } from "@/components/contact/contact-form";
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { site } from "@/config/site";
+import {
+  breadcrumbSchema,
+  howToSchema,
+  pageMetadata,
+  webPageSchema,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+const description = `Pitch a collaboration, ask a question, or say hello to ${site.nickname}.`;
+
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: `Pitch a collaboration, ask a question, or say hello to ${site.nickname}.`,
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: `Contact | ${site.nickname}`,
-    description: `Pitch a collaboration, ask a question, or say hello to ${site.nickname}.`,
-    url: `${site.siteUrl}/contact`,
-  },
-};
+  description,
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({ path: "/contact", title: "Contact", description, type: "ContactPage" }),
+          howToSchema(),
+          breadcrumbSchema("/contact", [{ label: "Contact" }]),
+        ]}
+      />
+      <Breadcrumbs items={[{ label: "Contact" }]} />
       <PageHero
         eyebrow="Say hello"
         title="Let's make something wonderful"

@@ -17,7 +17,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { budgetRanges, collaborationOptions, site } from "@/config/site";
+import {
+  budgetRanges,
+  collaborationOptions,
+  collaborationSteps,
+  site,
+} from "@/config/site";
 import { contactSchema, type ContactFormInput, type ContactInput } from "@/lib/contact";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
@@ -270,17 +275,16 @@ export function ContactSidebar() {
         <span aria-hidden className="grid h-11 w-11 place-items-center rounded-2xl bg-baby-pink text-primary">
           <Sparkles className="h-5 w-5" />
         </span>
-        <h2 className="mt-4 font-heading text-xl font-extrabold">What happens next?</h2>
+        <h2 className="mt-4 font-heading text-xl font-extrabold">How collaborations work</h2>
         <ol className="mt-4 space-y-3 text-sm text-muted-foreground">
-          <li className="flex gap-3">
-            <span aria-hidden className="font-extrabold text-primary">1.</span> We read your note and check the fit.
-          </li>
-          <li className="flex gap-3">
-            <span aria-hidden className="font-extrabold text-primary">2.</span> We reply with rates, ideas, and availability.
-          </li>
-          <li className="flex gap-3">
-            <span aria-hidden className="font-extrabold text-primary">3.</span> Together, we make something lovely.
-          </li>
+          {collaborationSteps.map((step, index) => (
+            <li key={step.title} id={`step-${index + 1}`} className="flex gap-3">
+              <span aria-hidden className="font-extrabold text-primary">{index + 1}.</span>
+              <span>
+                <span className="font-bold text-foreground">{step.title}.</span> {step.description}
+              </span>
+            </li>
+          ))}
         </ol>
       </div>
 

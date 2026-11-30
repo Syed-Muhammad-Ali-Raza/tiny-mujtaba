@@ -108,10 +108,12 @@ export const navigation = [
   { label: "Media Kit", href: "/media-kit" },
   { label: "Collaborations", href: "/collaborations" },
   { label: "Favorites", href: "/favorites" },
+  { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
 export const footerLinks = [
+  { label: "FAQ", href: "/faq" },
   { label: "Privacy", href: "/privacy" },
   { label: "Disclosure", href: "/disclosure" },
 ] as const;
@@ -485,3 +487,46 @@ export const disclosureSections: PrivacySection[] = [
 ];
 
 export const legalReviewedOn = "November 2026";
+
+/** Search console verification tokens. Paste the code value only, not the whole meta tag. */
+export const verification = {
+  google: "",
+  bing: "",
+  yandex: "",
+} as const;
+
+/** Answer-engine friendly questions. These are shown on /faq and added to FAQPage schema. */
+export const faqs: { question: string; answer: string }[] = [
+  {
+    question: `What is ${site.nickname}?`,
+    answer: `${site.nickname} is a parent-made baby lifestyle account sharing cozy everyday moments, playful milestones, and baby products the family genuinely uses. It is designed for parents and for brands looking for warm, honest family content.`,
+  },
+  {
+    question: "How can a brand collaborate with this account?",
+    answer: "Visit the Contact page and send a short note with your brand name, the format you have in mind, your budget range, and your timeline. We read every message ourselves and reply within 1 to 2 business days with next steps.",
+  },
+  {
+    question: "What collaboration formats are available?",
+    answer: "We create sponsored posts, reels, unboxings, product reviews, giveaways, and long-term affiliate partnerships. Each format is shaped around the account's gentle voice and the brand's goals.",
+  },
+  {
+    question: "Where can I see audience and engagement numbers?",
+    answer: "The Media Kit page shows follower counts, average likes, average reel views, engagement rate, and broad audience demographics. All numbers come from Instagram Insights and are kept general to protect privacy.",
+  },
+  {
+    question: "Does the account share identifying details about the child?",
+    answer: "No. We use a nickname only and never publish a full name, birth date, home address, school, or precise location. Brands are asked not to request those details, and we decline requests that put a child's privacy at risk.",
+  },
+  {
+    question: "Are sponsored posts and affiliate links disclosed?",
+    answer: "Yes. Sponsored, paid, and gifted collaborations are clearly labeled, and affiliate links are disclosed on the Favorites page and in the footer. The Disclosure page explains our full policy.",
+  },
+];
+
+/** Visible, step-by-step collaboration process. Also used for HowTo structured data. */
+export const collaborationSteps: { title: string; description: string }[] = [
+  { title: "Send a brief", description: "Share your brand, goals, preferred format, budget range, and timing through the Contact page." },
+  { title: "Get a tailored proposal", description: "We reply within 1 to 2 business days with an honest proposal, clear pricing, and a simple timeline." },
+  { title: "Create together", description: "We shape the content around your brand goals and the account's playful, parent-to-parent voice." },
+  { title: "Review and publish", description: "You review the draft, we make agreed changes, and the post goes live with clear disclosure." },
+];

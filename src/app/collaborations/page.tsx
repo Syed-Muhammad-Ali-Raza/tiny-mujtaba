@@ -1,26 +1,44 @@
 import type { Metadata } from "next";
 import { BrandCta } from "@/components/brand-cta";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BrandMarquee } from "@/components/collaborations/brand-marquee";
 import { CaseStudyGrid } from "@/components/collaborations/case-study-grid";
 import { TestimonialCarousel } from "@/components/collaborations/testimonial-carousel";
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { site } from "@/config/site";
+import {
+  breadcrumbSchema,
+  caseStudyListSchema,
+  pageMetadata,
+  webPageSchema,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+const description = `Past brand collaborations, case studies, and testimonials from ${site.nickname}.`;
+
+export const metadata: Metadata = pageMetadata({
   title: "Collaborations",
-  description: `Past brand collaborations, case studies, and testimonials from ${site.nickname}.`,
-  alternates: { canonical: "/collaborations" },
-  openGraph: {
-    title: `Collaborations | ${site.nickname}`,
-    description: `Past brand collaborations, case studies, and testimonials from ${site.nickname}.`,
-    url: `${site.siteUrl}/collaborations`,
-  },
-};
+  description,
+  path: "/collaborations",
+});
 
 export default function CollaborationsPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: "/collaborations",
+            title: "Collaborations",
+            description,
+            type: "CollectionPage",
+          }),
+          caseStudyListSchema(),
+          breadcrumbSchema("/collaborations", [{ label: "Collaborations" }]),
+        ]}
+      />
+      <Breadcrumbs items={[{ label: "Collaborations" }]} />
       <PageHero
         eyebrow="Collaborations"
         title="Good stories, made together"

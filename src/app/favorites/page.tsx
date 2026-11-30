@@ -1,25 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Info } from "lucide-react";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ProductGallery } from "@/components/favorites/product-gallery";
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { site } from "@/config/site";
+import {
+  breadcrumbSchema,
+  pageMetadata,
+  productListSchema,
+  webPageSchema,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+const description = `Baby products ${site.nickname} genuinely loves, with easy-to-browse categories and honest notes.`;
+
+export const metadata: Metadata = pageMetadata({
   title: "Favorites",
-  description: `Baby products ${site.nickname} genuinely loves, with easy-to-browse categories and honest notes.`,
-  alternates: { canonical: "/favorites" },
-  openGraph: {
-    title: `Favorites | ${site.nickname}`,
-    description: `Baby products ${site.nickname} genuinely loves, with easy-to-browse categories and honest notes.`,
-    url: `${site.siteUrl}/favorites`,
-  },
-};
+  description,
+  path: "/favorites",
+});
 
 export default function FavoritesPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({ path: "/favorites", title: "Favorites", description }),
+          productListSchema(),
+          breadcrumbSchema("/favorites", [{ label: "Favorites" }]),
+        ]}
+      />
+      <Breadcrumbs items={[{ label: "Favorites" }]} />
       <PageHero
         eyebrow="Favorites"
         title="The things we actually reach for"

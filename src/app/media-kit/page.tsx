@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { BrandCta } from "@/components/brand-cta";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { JsonLd } from "@/components/json-ld";
 import { StatsStrip } from "@/components/home/stats-strip";
 import { AudienceCharts } from "@/components/media-kit/audience-charts";
 import { DownloadCard } from "@/components/media-kit/download-card";
@@ -7,21 +9,26 @@ import { MediaKitOfferings } from "@/components/media-kit/offering-grid";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { site } from "@/config/site";
+import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const description = `Audience insights, content formats, and collaboration options for brands working with ${site.nickname}.`;
+
+export const metadata: Metadata = pageMetadata({
   title: "Media Kit",
-  description: `Audience insights, content formats, and collaboration options for brands working with ${site.nickname}.`,
-  alternates: { canonical: "/media-kit" },
-  openGraph: {
-    title: `Media Kit | ${site.nickname}`,
-    description: `Audience insights and collaboration options for brands working with ${site.nickname}.`,
-    url: `${site.siteUrl}/media-kit`,
-  },
-};
+  description,
+  path: "/media-kit",
+});
 
 export default function MediaKitPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({ path: "/media-kit", title: "Media Kit", description }),
+          breadcrumbSchema("/media-kit", [{ label: "Media Kit" }]),
+        ]}
+      />
+      <Breadcrumbs items={[{ label: "Media Kit" }]} />
       <PageHero
         eyebrow="Media kit"
         title="Everything you need to say hello"

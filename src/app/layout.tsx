@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Baloo_2, Nunito } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SparkleCursor } from "@/components/sparkle-cursor";
 import { Toaster } from "@/components/ui/sonner";
-import { site } from "@/config/site";
+import { site, verification } from "@/config/site";
+import { organizationSchema, websiteSchema } from "@/lib/seo";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -20,6 +21,11 @@ const baloo = Baloo_2({
   weight: ["500", "600", "700", "800"],
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#fff8f2",
+  colorScheme: "light",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),
@@ -52,19 +58,30 @@ export const metadata: Metadata = {
     title: `${site.nickname} | Tiny milestones, big smiles`,
     description: site.description,
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  verification: {
+    google: verification.google || undefined,
+    yandex: verification.yandex || undefined,
+    other: verification.bing
+      ? { "msvalidate.01": verification.bing }
+      : undefined,
+  },
   category: "lifestyle",
+  referrer: "strict-origin-when-cross-origin",
+  formatDetection: { email: false, address: false, telephone: false },
 };
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: site.nickname,
-  alternateName: site.handle,
-  url: site.siteUrl,
-  description: site.description,
-  sameAs: [site.instagramUrl],
-};
+const structuredData = [websiteSchema(), organizationSchema()];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

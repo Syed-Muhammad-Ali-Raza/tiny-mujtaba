@@ -16,7 +16,8 @@ A polished, pastel, mobile-first Next.js website for a parent-managed baby influ
 - `prefers-reduced-motion` support throughout
 - React Hook Form and Zod contact form with honeypot and basic rate limiting
 - Resend email delivery through `/api/contact`
-- Per-page metadata, generated Open Graph image, `sitemap.xml`, `robots.txt`, and JSON-LD
+- Per-page metadata, generated Open Graph image, image sitemap, `robots.txt`, and JSON-LD
+- Answer engine optimization: visible FAQ page, `FAQPage` and `HowTo` schema, and a generated `/llms.txt`
 - All parent-editable content in `src/config/site.ts`
 
 ## Getting started
@@ -46,6 +47,8 @@ Without these values the site still builds and runs, but `/api/contact` returns 
 Everything a parent needs to change lives in **`src/config/site.ts`**:
 
 - `site`: nickname, handle, Instagram URL, business email, production URL, copyright year, disclosure note
+- `verification`: Google, Bing, and Yandex verification codes for search consoles
+- `faqs`, `collaborationSteps`: visible AEO content and structured data
 - `highlights`: homepage and media-kit stats
 - `featuredPosts`: Instagram post cards
 - `milestones`: homepage timeline
@@ -105,8 +108,30 @@ The in-memory rate limit is intentionally lightweight. On serverless platforms e
 After deploying, confirm:
 
 - `/sitemap.xml` and `/robots.txt` show the production domain
+- `/faq` and `/llms.txt` are public
 - the Open Graph preview looks right in a social sharing debugger
 - a test inquiry arrives in `CONTACT_TO_EMAIL`
+
+## Search engine and answer engine setup
+
+The technical SEO layer is already in place:
+
+- one canonical URL per page, plus Open Graph and X card metadata
+- `Organization`, `WebSite`, `WebPage`, `BreadcrumbList`, `FAQPage`, `HowTo`, `ItemList`, `Product`, and `CreativeWork` structured data
+- an XML sitemap with images for posts, case studies, and products
+- crawler rules for Google, Bing, Yandex, DuckDuckGo, Apple, and major AI answer engines
+- a plain text `/llms.txt` brief that summarizes the account, key pages, process, and FAQ
+- a visible `/faq` page linked from the footer so the structured data matches real content
+
+To finish verify ownership:
+
+1. Add this site in Google Search Console and choose the HTML tag method.
+2. Copy only the verification code, not the whole meta tag, into `verification.google` in `src/config/site.ts`.
+3. Repeat for Bing Webmaster Tools and Yandex if you use them, using `verification.bing` and `verification.yandex`.
+4. Commit, push, and let Vercel redeploy.
+5. In Search Console, submit `https://tiny-mujtaba.vercel.app/sitemap.xml` and request indexing for the homepage, media kit, collaborations, FAQ, and favorites.
+
+Structured data can be checked with Google's Rich Results Test. FAQ and HowTo rich results are not guaranteed, but the markup still helps machines understand the site. Keep all FAQ answers visible on the page, and keep prices, stats, and brand names truthful before promotion.
 
 ## Commands
 
