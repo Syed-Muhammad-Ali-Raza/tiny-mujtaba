@@ -148,11 +148,11 @@ export function Hero() {
         >
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2.75rem] border-8 border-white/80 bg-baby-pink shadow-[0_30px_90px_-40px_rgba(87,52,76,0.6)]">
             <Image
-              src="/images/posts/post-1.jpg"
-              alt="Baby hand holding a soft toy on a cozy blanket"
+              src="/images/hero/hero.jpg"
+              alt="Candid photo representing Tiny Mujtaba"
               fill
               sizes="(max-width: 768px) 90vw, 430px"
-              className="object-cover"
+              className="object-cover object-center"
               priority
             />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/20" />
